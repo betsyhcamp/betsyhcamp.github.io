@@ -6,6 +6,11 @@ pagination:
 theme: PaperMod
 enableEmoji: true
 
+# Hugo would otherwise publish these from post folders
+ignoreFiles:
+  - '/content/.*\.(ipynb|py|csv|toml)$'
+  - '/content/(.*/)?CLAUDE\.md$'
+
 params: 
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
   title: ElizabethHCamp 
@@ -103,3 +108,13 @@ markup:
     noHl: false
     style: monokai
     tabWidth: 4
+  goldmark:
+    renderer:
+      unsafe: true # otherwise Hugo drops pandas tables
+    extensions:
+      # Keep Markdown from altering math; same delimiters as helpers/mathjax.html
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$'], ['\[', '\]']]
+          inline: [['$', '$'], ['\(', '\)']]
