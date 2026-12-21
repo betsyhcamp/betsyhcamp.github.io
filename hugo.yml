@@ -53,10 +53,13 @@ params:
     This website contains my personal projects and blog posts."
   socialIcons:
     - name: linkedin
+      title: LinkedIn
       url: "https://www.linkedin.com/in/elizabethhcamp/"
     - name: github
-      url: "https://github.com/betsyhcamp" 
+      title: GitHub
+      url: "https://github.com/betsyhcamp"
     - name: email
+      title: Email
       url: "mailto:betsy.h.camp@gmail.com"
 
   assets:
