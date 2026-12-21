@@ -4,6 +4,8 @@ title: Elizabeth H. Camp
 pagination:
   pagerSize: 10
 theme: PaperMod
+# Tags and categories are deferred. Remove this line to restore their pages.
+disableKinds: [taxonomy, term]
 enableEmoji: true
 
 # Hugo would otherwise publish these from post folders
