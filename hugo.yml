@@ -35,8 +35,6 @@ params:
 
   label:
     text: "Elizabeth H. Camp"
-    icon: "binary-code.png"
-    iconHeight: 35
 
   profileMode:
     enabled: true
@@ -63,7 +61,7 @@ params:
 
   assets:
     disableHLJS: true # disable Highlight.js sitewide; use Chroma syntax highlighting 
-    favicon: "binary-code.png"
+    favicon: "favicon.svg"
 
   # for search
   # https://fusejs.io/api/options.html
