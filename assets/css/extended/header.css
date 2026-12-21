@@ -10,8 +10,37 @@
     text-underline-offset: 5px;
 }
 
+/* LinkedIn and GitHub icons */
+.menu span svg {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+}
+
+/* Hide the theme's external-link arrow, and the space it leaves after the icon */
+.menu a > svg {
+    display: none;
+}
+
+.menu a:has(> svg) {
+    font-size: 0;
+}
+
 @media screen and (max-width: 600px) {
+    /* The theme's 60px rows leave a wide gap once the menu wraps */
+    .header {
+        --header-height: 44px;
+        padding: 6px 0;
+    }
+
     .logo a {
         text-decoration-thickness: 3px;
+    }
+}
+
+/* Five menu links fit a 320px phone only with smaller gaps */
+@media screen and (max-width: 359px) {
+    .menu {
+        column-gap: 10px;
     }
 }
