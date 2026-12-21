@@ -5,7 +5,7 @@ tags: ["initial post", "syntax"]
 series: ["Themes Guide"]
 ShowToc: true
 TocOpen: true
-draft: false
+draft: true
 ---
 
 # A section
