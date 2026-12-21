@@ -1,7 +1,7 @@
 <div class="social-icons" style="padding: 0px">
     {{- range . }}
-    <a href="{{ trim .url " " }}" target="_blank" rel="noopener noreferrer me" title="{{ .name | title }}" style="border-bottom: none;">
-        {{ partial "svg.html" . }}
+    <a href="{{ trim .url " " }}" {{ if hasPrefix .url "mailto:" }}target="_blank" rel="noopener"{{ else }}rel="me"{{ end }} title="{{ .title }}" style="border-bottom: none;">
+        <img src="{{ .image | absURL }}" alt="">
     </a>
     {{- end }}
 </div>

@@ -35,8 +35,6 @@ params:
 
   label:
     text: "Elizabeth H. Camp"
-    icon: "binary-code.png"
-    iconHeight: 35
 
   profileMode:
     enabled: true
@@ -54,16 +52,19 @@ params:
     subtitle: "Feel free to call me by my nickname, Betsy! I'm a PhD-trained fluid dynamicist turned full stack data scientist.
     This website contains my personal projects and blog posts."
   socialIcons:
-    - name: linkedin
+    - image: images/linkedin-logo.png
+      title: LinkedIn
       url: "https://www.linkedin.com/in/elizabethhcamp/"
-    - name: github
-      url: "https://github.com/betsyhcamp" 
-    - name: email
+    - image: images/github-logo.svg
+      title: GitHub
+      url: "https://github.com/betsyhcamp"
+    - image: images/email-icon.svg
+      title: Email
       url: "mailto:betsy.h.camp@gmail.com"
 
   assets:
     disableHLJS: true # disable Highlight.js sitewide; use Chroma syntax highlighting 
-    favicon: "binary-code.png"
+    favicon: "favicon.svg"
 
   # for search
   # https://fusejs.io/api/options.html
@@ -78,13 +79,16 @@ params:
 
 menu:
   main:
-    - identifier: github
-      name: GitHub
-      url: https://github.com/betsyhcamp
-      weight: 40
+    # With no `name`, `title` is what screen readers announce.
     - identifier: linkedin
-      name: LinkedIn
+      title: LinkedIn
+      pre: <img src="/images/linkedin-logo.png" alt="">
       url: https://www.linkedin.com/in/elizabethhcamp/
+      weight: 40
+    - identifier: github
+      title: GitHub
+      pre: <img src="/images/github-logo.svg" alt="">
+      url: https://github.com/betsyhcamp
       weight: 50
 
 # Configure Chroma code syntax highlighting
