@@ -10,11 +10,25 @@
     text-underline-offset: 5px;
 }
 
-/* LinkedIn and GitHub icons */
-.menu span svg {
-    width: 22px;
+/* Header and footer logos. LinkedIn allows only blue, black or white, so don't use the theme's grays. */
+.menu img,
+.social-icons img {
+    display: inline-block;
     height: 22px;
     vertical-align: middle;
+}
+
+[data-theme="dark"] .menu img,
+[data-theme="dark"] .social-icons img {
+    filter: invert(1);
+}
+
+/* The theme stays "auto" only when JavaScript is off */
+@media (prefers-color-scheme: dark) {
+    [data-theme="auto"] .menu img,
+    [data-theme="auto"] .social-icons img {
+        filter: invert(1);
+    }
 }
 
 /* Hide the theme's external-link arrow, and the space it leaves after the icon */
