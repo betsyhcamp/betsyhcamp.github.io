@@ -4,7 +4,7 @@ date: 2023-12-16
 tags: ["initial post", "syntax", "math"]
 series: ["Themes Guide"]
 math: mathjax
-draft: false
+draft: true
 ---
 
 # A section

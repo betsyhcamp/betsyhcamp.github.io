@@ -19,7 +19,7 @@
 # tags: ["initial post", "jupyter", "math"]
 # series: ["Themes Guide"]
 # math: mathjax
-# draft: false
+# draft: true
 # ---
 
 # %%

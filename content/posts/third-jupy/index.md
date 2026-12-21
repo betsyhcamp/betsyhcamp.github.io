@@ -4,7 +4,7 @@ date: 2023-12-18
 tags: ["initial post", "jupyter", "math"]
 series: ["Themes Guide"]
 math: mathjax
-draft: false
+draft: true
 ---
 
 
@@ -38,7 +38,7 @@ print(df.head())
     ---  ------  --------------  -----  
      0   a       6 non-null      float64
     dtypes: float64(1)
-    memory usage: 176.0 bytes
+    memory usage: 180.0 bytes
          a
     0  1.0
     1  2.0

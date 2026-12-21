@@ -4,6 +4,8 @@ title: Elizabeth H. Camp
 pagination:
   pagerSize: 10
 theme: PaperMod
+# Tags and categories are deferred. Remove this line to restore their pages.
+disableKinds: [taxonomy, term]
 enableEmoji: true
 
 # Hugo would otherwise publish these from post folders
@@ -53,7 +55,7 @@ params:
     This website contains my personal projects and blog posts."
   socialIcons:
     - name: linkedin
-      url: "https://www.linkedin.com/in/betsyhcamp/"
+      url: "https://www.linkedin.com/in/elizabethhcamp/"
     - name: github
       url: "https://github.com/betsyhcamp" 
     - name: email
@@ -76,21 +78,14 @@ params:
 
 menu:
   main:
-    - identifier: posts
-      name: Posts
-      url: posts/
-      weight: 10
-    - identifier: portfolio
-      name: Portfolio
-      url: portfolio/
-      weight: 20
-    - name: Archive
-      url: archives
-      weight: 30 
-    - identifier: tags
-      name: Tags
-      url: tags/
+    - identifier: github
+      name: GitHub
+      url: https://github.com/betsyhcamp
       weight: 40
+    - identifier: linkedin
+      name: LinkedIn
+      url: https://www.linkedin.com/in/elizabethhcamp/
+      weight: 50
 
 # Configure Chroma code syntax highlighting
 markup:
