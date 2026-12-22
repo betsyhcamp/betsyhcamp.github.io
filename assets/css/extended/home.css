@@ -16,3 +16,29 @@
     font-size: 1.75rem;
     line-height: 1.3;
 }
+
+.home-section {
+    margin-top: 4rem;
+}
+
+.home-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.home-section h3 {
+    font-size: 1.15rem;
+}
+
+.experience-entry {
+    padding: 1rem 0;
+    border-top: 1px solid var(--tertiary);
+}
+
+.experience-meta {
+    color: var(--secondary);
+}
+
+.experience-entry p:last-child {
+    margin-top: 0.5rem;
+}

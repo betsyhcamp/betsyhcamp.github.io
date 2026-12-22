@@ -68,6 +68,11 @@ params:
 
 menu:
   main:
+    # The homepage sections these jump to have matching ids in layouts/partials/index_profile.html
+    - identifier: experience
+      name: Experience
+      url: /#experience
+      weight: 10
     # With no `name`, `title` is what screen readers announce.
     - identifier: linkedin
       title: LinkedIn

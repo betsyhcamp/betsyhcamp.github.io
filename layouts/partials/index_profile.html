@@ -12,3 +12,25 @@
     <p>{{ $intro.greeting | markdownify }}</p>
     <p>{{ $intro.paragraph | markdownify }}</p>
 </section>
+
+{{- $experience := $home.experience | default dict }}
+{{- range slice "heading" "entries" }}
+  {{- if not (index $experience .) }}{{ errorf "%s: experience has no %q" $file . }}{{ end }}
+{{- end }}
+{{- range $i, $entry := $experience.entries }}
+  {{- range slice "employer" "years" "titles" "summary" }}
+    {{- if not (index $entry .) }}{{ errorf "%s: experience entry %d has no %q" $file (add $i 1) . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- /* The id is the target of the Experience menu link in hugo.yml */}}
+<section id="experience" class="home-section">
+    <h2>{{ $experience.heading }}</h2>
+    {{- range $experience.entries }}
+    <div class="experience-entry">
+        <h3>{{ .employer }}</h3>
+        <p class="experience-meta">{{ .years }}</p>
+        <p class="experience-meta">{{ .titles }}</p>
+        <p>{{ .summary | markdownify }}</p>
+    </div>
+    {{- end }}
+</section>

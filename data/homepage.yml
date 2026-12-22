@@ -12,3 +12,21 @@ intro:
     data scientist, with graduate coursework in statistics. I focus on turning models into
     reliable, maintainable machine learning systems, and lately on connecting those systems
     with AI agents.
+
+experience:
+  heading: Experience
+  entries:
+    - employer: Ingram Micro
+      years: 2024–Present
+      titles: Senior Data Scientist → Principal Data Scientist
+      summary: >-
+        Enterprise financial forecasting, including statistical and machine learning model
+        development, forecasting pipeline architecture, and technical leadership for
+        AI-assisted forecasting applications.
+    - employer: Nike
+      years: 2018–2023
+      titles: Senior Data Analyst → Data Scientist → Senior Data Scientist
+      summary: >-
+        Supply chain forecasting and optimization, including demand forecasting for the
+        wholesale business and North American Factory Stores, and optimization within the
+        refurbished products business.
