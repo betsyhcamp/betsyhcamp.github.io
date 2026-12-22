@@ -17,8 +17,7 @@ params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
   title: ElizabethHCamp 
   author: Elizabeth H. Camp  
-  description: "Hi, my name is Elizabeth Camp. I'm a PhD-trained fluid dynamicist turned full stack data scientist.
-    This website contains my personal projects and blog posts."
+  description: "Principal Data Scientist specializing in time series forecasting, machine learning systems and applied AI. Portfolio projects, writing, and open-source code."
   keywords: [Blog, Portfolio, Data Science, Machine Learning, Statistics, Machine Learning Engineering, MLOps]
   defaultTheme: auto
   
