@@ -73,6 +73,10 @@ menu:
       name: Experience
       url: /#experience
       weight: 10
+    - identifier: portfolio
+      name: Portfolio
+      url: /#portfolio
+      weight: 20
     # With no `name`, `title` is what screen readers announce.
     - identifier: linkedin
       title: LinkedIn

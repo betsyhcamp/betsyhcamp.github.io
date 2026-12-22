@@ -30,3 +30,36 @@ experience:
         Supply chain forecasting and optimization, including demand forecasting for the
         wholesale business and North American Factory Stores, and optimization within the
         refurbished products business.
+
+portfolio:
+  heading: Selected Portfolio Projects
+  cards:
+    - title: NYC Taxi Revenue Forecasting
+      paragraphs:
+        - >-
+          A case study in building an enterprise forecasting system from public trip data,
+          designed to refresh month-end revenue forecasts for Manhattan's 68 taxi zones
+          every week.
+        - >-
+          The project pairs statistical and machine learning models with a modular Vertex AI
+          pipeline, driven by validated configuration files and backtested with tsbricks.
+          Scoring every revenue tier against a benchmark keeps weak forecasts for low-revenue
+          zones from hiding behind a strong overall score. Execution parity between local and
+          cloud runs speeds development, and run-level lineage traces each result to its
+          inputs and code version.
+      link_text: View the NYC Taxi code on GitHub
+      url: https://github.com/betsyhcamp/nyc_taxi
+    - title: tsbricks
+      paragraphs:
+        - >-
+          An open-source Python library for building reusable time series forecasting
+          workflows. The library supports any forecasting model wrapped in a common callable
+          interface. Its architecture separates computational components, model execution,
+          and backtesting orchestration into three layers with one-way dependencies.
+        - >-
+          Models, data transformations, and evaluation metrics are each interchangeable
+          without rewriting the surrounding pipeline. A configuration file defines each
+          workflow, choosing those interchangeable components and setting forecast horizons
+          and aggregation.
+      link_text: View the tsbricks code on GitHub
+      url: https://github.com/betsyhcamp/tsbricks

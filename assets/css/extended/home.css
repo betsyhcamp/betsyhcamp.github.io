@@ -42,3 +42,32 @@
 .experience-entry p:last-child {
     margin-top: 0.5rem;
 }
+
+.project-cards {
+    display: grid;
+    gap: var(--gap);
+}
+
+@media screen and (min-width: 768px) {
+    .project-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 20px;
+    background: var(--entry);
+    /* The theme's article cards use this border too */
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Pins each card's link to its bottom edge, so the links line up side by side */
+.project-card a {
+    margin-top: auto;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

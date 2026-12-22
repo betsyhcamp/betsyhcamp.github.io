@@ -34,3 +34,28 @@
     </div>
     {{- end }}
 </section>
+
+{{- $portfolio := $home.portfolio | default dict }}
+{{- range slice "heading" "cards" }}
+  {{- if not (index $portfolio .) }}{{ errorf "%s: portfolio has no %q" $file . }}{{ end }}
+{{- end }}
+{{- range $i, $card := $portfolio.cards }}
+  {{- range slice "title" "paragraphs" "link_text" "url" }}
+    {{- if not (index $card .) }}{{ errorf "%s: portfolio card %d has no %q" $file (add $i 1) . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- /* The id is the target of the Portfolio menu link in hugo.yml */}}
+<section id="portfolio" class="home-section">
+    <h2>{{ $portfolio.heading }}</h2>
+    <div class="project-cards">
+        {{- range $portfolio.cards }}
+        <article class="project-card">
+            <h3>{{ .title }}</h3>
+            {{- range .paragraphs }}
+            <p>{{ . | markdownify }}</p>
+            {{- end }}
+            <a href="{{ .url }}">{{ .link_text }}</a>
+        </article>
+        {{- end }}
+    </div>
+</section>
