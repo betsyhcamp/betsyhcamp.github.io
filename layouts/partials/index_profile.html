@@ -6,6 +6,15 @@
 {{- range slice "portrait" "portrait_alt" "headline" "greeting" "paragraph" }}
   {{- if not (index $intro .) }}{{ errorf "%s: intro has no %q" $file . }}{{ end }}
 {{- end }}
+{{- /* The original in images-source/ looks the same at 300 px, so only its width gives it away */}}
+{{- with $intro.portrait }}
+  {{- $portrait := path.Join "static" . }}
+  {{- if not (fileExists $portrait) }}
+    {{- errorf "%s: intro portrait %q isn't in static/" $file . }}
+  {{- else }}
+    {{- with images.Config $portrait }}{{ if gt .Width 900 }}{{ errorf "%s: intro portrait is %d px wide, over 900; use the resized copy, not the original" $file .Width }}{{ end }}{{ end }}
+  {{- end }}
+{{- end }}
 <section class="home-intro">
     <img src="{{ $intro.portrait | relURL }}" alt="{{ $intro.portrait_alt }}" width="300" height="300" draggable="false">
     <h1>{{ $intro.headline }}</h1>
