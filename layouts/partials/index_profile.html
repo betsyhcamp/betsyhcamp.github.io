@@ -1,0 +1,70 @@
+{{- /* Replaces the theme's homepage introduction with the introduction, Experience and Portfolio. The copy is in data/homepage.yml. A missing field stops the build, so a typo can't publish a blank. */ -}}
+{{- $file := "data/homepage.yml" }}
+{{- $home := hugo.Data.homepage | default dict }}
+
+{{- $intro := $home.intro | default dict }}
+{{- range slice "portrait" "portrait_alt" "headline" "greeting" "paragraph" }}
+  {{- if not (index $intro .) }}{{ errorf "%s: intro has no %q" $file . }}{{ end }}
+{{- end }}
+{{- /* The original in images-source/ looks the same at 300 px, so only its width gives it away */}}
+{{- with $intro.portrait }}
+  {{- $portrait := path.Join "static" . }}
+  {{- if not (fileExists $portrait) }}
+    {{- errorf "%s: intro portrait %q isn't in static/" $file . }}
+  {{- else }}
+    {{- with images.Config $portrait }}{{ if gt .Width 900 }}{{ errorf "%s: intro portrait is %d px wide, over 900; use the resized copy, not the original" $file .Width }}{{ end }}{{ end }}
+  {{- end }}
+{{- end }}
+<section class="home-intro">
+    <img src="{{ $intro.portrait | relURL }}" alt="{{ $intro.portrait_alt }}" width="300" height="300" draggable="false">
+    <h1>{{ $intro.headline }}</h1>
+    <p>{{ $intro.greeting | markdownify }}</p>
+    <p>{{ $intro.paragraph | markdownify }}</p>
+</section>
+
+{{- $experience := $home.experience | default dict }}
+{{- range slice "heading" "entries" }}
+  {{- if not (index $experience .) }}{{ errorf "%s: experience has no %q" $file . }}{{ end }}
+{{- end }}
+{{- range $i, $entry := $experience.entries }}
+  {{- range slice "employer" "years" "titles" "summary" }}
+    {{- if not (index $entry .) }}{{ errorf "%s: experience entry %d has no %q" $file (add $i 1) . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- /* The id is the target of the Experience menu link in hugo.yml */}}
+<section id="experience" class="home-section">
+    <h2>{{ $experience.heading }}</h2>
+    {{- range $experience.entries }}
+    <div class="experience-entry">
+        <h3>{{ .employer }}</h3>
+        <p class="experience-meta">{{ .years }}</p>
+        <p class="experience-meta">{{ .titles }}</p>
+        <p>{{ .summary | markdownify }}</p>
+    </div>
+    {{- end }}
+</section>
+
+{{- $portfolio := $home.portfolio | default dict }}
+{{- range slice "heading" "cards" }}
+  {{- if not (index $portfolio .) }}{{ errorf "%s: portfolio has no %q" $file . }}{{ end }}
+{{- end }}
+{{- range $i, $card := $portfolio.cards }}
+  {{- range slice "title" "paragraphs" "link_text" "url" }}
+    {{- if not (index $card .) }}{{ errorf "%s: portfolio card %d has no %q" $file (add $i 1) . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- /* The id is the target of the Portfolio menu link in hugo.yml */}}
+<section id="portfolio" class="home-section">
+    <h2>{{ $portfolio.heading }}</h2>
+    <div class="project-cards">
+        {{- range $portfolio.cards }}
+        <article class="project-card">
+            <h3>{{ .title }}</h3>
+            {{- range .paragraphs }}
+            <p>{{ . | markdownify }}</p>
+            {{- end }}
+            <a href="{{ .url }}">{{ .link_text }}</a>
+        </article>
+        {{- end }}
+    </div>
+</section>

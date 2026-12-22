@@ -17,8 +17,7 @@ params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
   title: ElizabethHCamp 
   author: Elizabeth H. Camp  
-  description: "Hi, my name is Elizabeth Camp. I'm a PhD-trained fluid dynamicist turned full stack data scientist.
-    This website contains my personal projects and blog posts."
+  description: "Principal Data Scientist specializing in time series forecasting, machine learning systems and applied AI. Portfolio projects, writing, and open-source code."
   keywords: [Blog, Portfolio, Data Science, Machine Learning, Statistics, Machine Learning Engineering, MLOps]
   defaultTheme: auto
   
@@ -36,21 +35,10 @@ params:
   label:
     text: "Elizabeth H. Camp"
 
+  # Turns on the homepage in layouts/partials/index_profile.html, whose copy is in data/homepage.yml
   profileMode:
     enabled: true
-    title: "\U0001F44B Hi, my name is Elizabeth Camp." # optional default will be site title
-    subtitle: "Feel free to call me by my nickname, Betsy! I'm a PhD-trained fluid dynamicist turned full stack data scientist.
-    This website contains my personal projects and blog posts."
-    imageUrl: "images/professional_headshot_small.jpeg" # optional
-    imageTitle: "professional_headshot_small" # optional
-    imageWidth: 300 # custom size
-    imageHeight: 300 # custom size
 
-  # home-info mode
-  homeInfoParams:
-    title: "\U0001F44B Hi, my name is Elizabeth Camp." # optional default will be site title
-    subtitle: "Feel free to call me by my nickname, Betsy! I'm a PhD-trained fluid dynamicist turned full stack data scientist.
-    This website contains my personal projects and blog posts."
   socialIcons:
     - image: images/linkedin-logo.png
       title: LinkedIn
@@ -79,6 +67,15 @@ params:
 
 menu:
   main:
+    # The homepage sections these jump to have matching ids in layouts/partials/index_profile.html
+    - identifier: experience
+      name: Experience
+      url: /#experience
+      weight: 10
+    - identifier: portfolio
+      name: Portfolio
+      url: /#portfolio
+      weight: 20
     # With no `name`, `title` is what screen readers announce.
     - identifier: linkedin
       title: LinkedIn

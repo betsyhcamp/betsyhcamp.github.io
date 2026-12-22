@@ -1,0 +1,80 @@
+/* Homepage introduction, Experience and Portfolio */
+.home-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+/* Not the theme's .profile class: it squashes the portrait into an oval on screens under 348px */
+.home-intro img {
+    border-radius: 50%;
+}
+
+.home-intro h1 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+}
+
+/* 28px splits the job title on narrow phones; 600px matches header.css */
+@media screen and (max-width: 600px) {
+    .home-intro h1 {
+        font-size: 1.5rem;
+    }
+}
+
+.home-section {
+    margin-top: 4rem;
+}
+
+.home-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.home-section h3 {
+    font-size: 1.15rem;
+}
+
+.experience-entry {
+    padding: 1rem 0;
+    border-top: 1px solid var(--tertiary);
+}
+
+.experience-meta {
+    color: var(--secondary);
+}
+
+.experience-entry p:last-child {
+    margin-top: 0.5rem;
+}
+
+.project-cards {
+    display: grid;
+    gap: var(--gap);
+}
+
+@media screen and (min-width: 768px) {
+    .project-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 20px;
+    background: var(--entry);
+    /* The theme's article cards use this border too */
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Pins each card's link to its bottom edge, so the links line up side by side */
+.project-card a {
+    margin-top: auto;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
