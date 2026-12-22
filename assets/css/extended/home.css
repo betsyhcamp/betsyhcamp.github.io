@@ -1,0 +1,18 @@
+/* Homepage introduction, Experience and Portfolio */
+.home-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+/* Not the theme's .profile class: it squashes the portrait into an oval on screens under 348px */
+.home-intro img {
+    border-radius: 50%;
+}
+
+.home-intro h1 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+}

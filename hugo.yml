@@ -36,21 +36,10 @@ params:
   label:
     text: "Elizabeth H. Camp"
 
+  # Turns on the homepage in layouts/partials/index_profile.html, whose copy is in data/homepage.yml
   profileMode:
     enabled: true
-    title: "\U0001F44B Hi, my name is Elizabeth Camp." # optional default will be site title
-    subtitle: "Feel free to call me by my nickname, Betsy! I'm a PhD-trained fluid dynamicist turned full stack data scientist.
-    This website contains my personal projects and blog posts."
-    imageUrl: "images/professional_headshot_small.jpeg" # optional
-    imageTitle: "professional_headshot_small" # optional
-    imageWidth: 300 # custom size
-    imageHeight: 300 # custom size
 
-  # home-info mode
-  homeInfoParams:
-    title: "\U0001F44B Hi, my name is Elizabeth Camp." # optional default will be site title
-    subtitle: "Feel free to call me by my nickname, Betsy! I'm a PhD-trained fluid dynamicist turned full stack data scientist.
-    This website contains my personal projects and blog posts."
   socialIcons:
     - image: images/linkedin-logo.png
       title: LinkedIn

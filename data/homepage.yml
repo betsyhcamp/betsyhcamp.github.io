@@ -1,0 +1,14 @@
+# Homepage copy, read by layouts/partials/index_profile.html. A missing field stops the build.
+# A ">-" value continues on the indented lines below it and needs no quotes.
+
+intro:
+  portrait: images/professional_headshot_small.jpeg
+  portrait_alt: Elizabeth H. Camp
+  headline: "Principal Data Scientist | Forecasting, Machine Learning Systems, Applied AI"
+  greeting: "👋 Hi, I'm Elizabeth. Feel free to call me Betsy!"
+  paragraph: >-
+    My work sits at the intersection of applied modeling and ML engineering, with a
+    specialization in time series forecasting. I'm a PhD-trained fluid dynamicist turned
+    data scientist, with graduate coursework in statistics. I focus on turning models into
+    reliable, maintainable machine learning systems, and lately on connecting those systems
+    with AI agents.

@@ -1,0 +1,14 @@
+{{- /* Replaces the theme's homepage introduction with the introduction, Experience and Portfolio. The copy is in data/homepage.yml. A missing field stops the build, so a typo can't publish a blank. */ -}}
+{{- $file := "data/homepage.yml" }}
+{{- $home := hugo.Data.homepage | default dict }}
+
+{{- $intro := $home.intro | default dict }}
+{{- range slice "portrait" "portrait_alt" "headline" "greeting" "paragraph" }}
+  {{- if not (index $intro .) }}{{ errorf "%s: intro has no %q" $file . }}{{ end }}
+{{- end }}
+<section class="home-intro">
+    <img src="{{ $intro.portrait | relURL }}" alt="{{ $intro.portrait_alt }}" width="300" height="300" draggable="false">
+    <h1>{{ $intro.headline }}</h1>
+    <p>{{ $intro.greeting | markdownify }}</p>
+    <p>{{ $intro.paragraph | markdownify }}</p>
+</section>
