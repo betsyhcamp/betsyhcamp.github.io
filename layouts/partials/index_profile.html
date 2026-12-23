@@ -1,4 +1,4 @@
-{{- /* Replaces the theme's homepage introduction with the introduction, Experience and Portfolio. The copy is in data/homepage.yml. A missing field stops the build, so a typo can't publish a blank. */ -}}
+{{- /* Replaces the theme's homepage introduction with the introduction, Experience, Portfolio and Recent Writing. The copy is in data/homepage.yml. A missing field stops the build, so a typo can't publish a blank. */ -}}
 {{- $file := "data/homepage.yml" }}
 {{- $home := hugo.Data.homepage | default dict }}
 
@@ -68,3 +68,37 @@
         {{- end }}
     </div>
 </section>
+
+{{- $writing := $home.writing | default dict }}
+{{- range slice "heading" "link_text" }}
+  {{- if not (index $writing .) }}{{ errorf "%s: writing has no %q" $file . }}{{ end }}
+{{- end }}
+{{- /* YAML reads 5 as uint64. A quoted "5" must fail here, because first would accept it. */}}
+{{- if not (isset $writing "count") }}
+  {{- errorf "%s: writing has no %q" $file "count" }}
+{{- else if not (and (in (slice "int" "int64" "uint64") (printf "%T" $writing.count)) (ge $writing.count 1)) }}
+  {{- errorf "%s: writing count must be an unquoted whole number of at least 1, not %v" $file $writing.count }}
+{{- end }}
+{{- $posts := site.GetPage "/posts" }}
+{{- /* Hidden until an article is published; a -D preview lists drafts too. By date, not the default order, so a weight can't make an old post look recent. */}}
+{{- with first $writing.count $posts.RegularPagesRecursive.ByDate.Reverse }}
+<section id="writing" class="home-section">
+    <h2>{{ $writing.heading }}</h2>
+    <ul class="writing-list">
+        {{- range . }}
+        <li>
+            <a href="{{ .RelPermalink }}">
+                {{- if .Draft }}
+                {{- /* The theme's draft icon, from its list.html. Kept on the line with the title's last word, or it can wrap alone. */}}
+                {{- $words := strings.Split .Title " " }}
+                {{- with first (sub (len $words) 1) $words }}{{ delimit . " " }} {{ end }}
+                <span class="writing-draft">{{ index $words (sub (len $words) 1) }}<span class="entry-hint" title="Draft"><svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor"><path d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" /></svg></span></span>
+                {{- else }}{{ .Title }}{{ end -}}
+            </a>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (default ":date_long" site.Params.DateFormat) }}</time>
+        </li>
+        {{- end }}
+    </ul>
+    <a class="writing-all" href="{{ $posts.RelPermalink }}">{{ $writing.link_text }}</a>
+</section>
+{{- end }}

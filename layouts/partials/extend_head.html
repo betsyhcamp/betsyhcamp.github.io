@@ -1,3 +1,13 @@
 {{ if (eq $.Page.Params.math "mathjax") }}
   {{ partial "helpers/mathjax.html" . }}
 {{ end }}
+
+{{- /* A published post needs a summary of at most 160 characters. The Writing page shows it, and search results and link previews use it; without one, Hugo uses the post's opening words, which for a notebook post are code. Drafts are exempt so they can be previewed. */}}
+{{- if and .IsPage (eq .Section "posts") (not .Draft) }}
+  {{- $summary := strings.TrimSpace .RawSummary }}
+  {{- if not $summary }}
+    {{- errorf "content/%s: a published post needs a summary in its front matter" .File.Path }}
+  {{- else if gt (strings.RuneCount $summary) 160 }}
+    {{- errorf "content/%s: summary is %d characters, over the limit of 160" .File.Path (strings.RuneCount $summary) }}
+  {{- end }}
+{{- end }}

@@ -1,0 +1,4 @@
+/* The theme cuts card summaries at two lines. Here they're written by hand and capped at 160 characters, so show them whole. */
+.post-entry .entry-content {
+    -webkit-line-clamp: unset;
+}
