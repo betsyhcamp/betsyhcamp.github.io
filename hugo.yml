@@ -21,7 +21,9 @@ params:
   keywords: [Blog, Portfolio, Data Science, Machine Learning, Statistics, Machine Learning Engineering, MLOps]
   defaultTheme: auto
   
-  ShowReadingTime: true
+  # Article pages and the Writing page's cards show only the date
+  ShowReadingTime: false
+  hideAuthor: true
   ShowShareButtons: false
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
