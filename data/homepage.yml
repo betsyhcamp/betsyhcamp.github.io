@@ -63,3 +63,9 @@ portfolio:
           and aggregation.
       link_text: View the tsbricks code on GitHub
       url: https://github.com/betsyhcamp/tsbricks
+
+writing:
+  heading: Recent Writing
+  # How many of the newest published articles to list
+  count: 5
+  link_text: View all writing →

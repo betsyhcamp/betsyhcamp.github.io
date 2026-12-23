@@ -21,6 +21,8 @@ params:
   keywords: [Blog, Portfolio, Data Science, Machine Learning, Statistics, Machine Learning Engineering, MLOps]
   defaultTheme: auto
   
+  # Article pages, the Writing page and the homepage's Recent Writing all show dates in this format
+  DateFormat: ":date_long"
   # Article pages and the Writing page's cards show only the date
   ShowReadingTime: false
   hideAuthor: true

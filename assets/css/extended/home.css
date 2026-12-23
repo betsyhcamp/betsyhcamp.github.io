@@ -1,4 +1,4 @@
-/* Homepage introduction, Experience and Portfolio */
+/* Homepage introduction, Experience, Portfolio and Recent Writing */
 .home-intro {
     display: flex;
     flex-direction: column;
@@ -77,4 +77,43 @@
     margin-top: auto;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+/* Recent Writing: dividers like Experience, so only Portfolio uses cards */
+.writing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.writing-list li {
+    padding: 1rem 0;
+    border-top: 1px solid var(--tertiary);
+}
+
+.writing-list a {
+    font-weight: 500;
+}
+
+/* Underlined like the card links, so the titles look tappable on phones */
+.writing-list a,
+.writing-all {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.writing-list time {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+
+.writing-draft {
+    white-space: nowrap;
+}
+
+.writing-draft .entry-hint {
+    margin-inline-start: 6px;
+    vertical-align: -4px;
 }
