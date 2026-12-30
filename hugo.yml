@@ -46,7 +46,7 @@ params:
   socialIcons:
     - image: images/linkedin-logo.png
       title: LinkedIn
-      url: "https://www.linkedin.com/in/elizabethhcamp/"
+      url: "https://www.linkedin.com/in/elizabeth-h-camp/"
     - image: images/github-logo.svg
       title: GitHub
       url: "https://github.com/betsyhcamp"
@@ -84,7 +84,7 @@ menu:
     - identifier: linkedin
       title: LinkedIn
       pre: <img src="/images/linkedin-logo.png" alt="">
-      url: https://www.linkedin.com/in/elizabethhcamp/
+      url: https://www.linkedin.com/in/elizabeth-h-camp/
       weight: 40
     - identifier: github
       title: GitHub
